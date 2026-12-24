@@ -134,7 +134,6 @@
 .campaign__price { font-family: var(--font-display); font-stretch: 75%; font-weight: 650; font-size: clamp(3.6rem, 6.4vw, 7rem); line-height: 0.85; letter-spacing: -0.02em; white-space: nowrap; }
 .campaign__actions { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .campaign .photo { background: #e6d24a; }
-.campaign .photo__brief { background: #e6d24a; color: var(--ink); }
 .campaign .add.is-done { background: var(--paper); border-color: var(--paper); }
 .campaign .btn--solid::before { background: var(--paper); }
 @media (hover: hover) { .campaign .btn--solid:hover { border-color: var(--paper); } }
@@ -225,7 +224,7 @@
 .grid--banner > :last-child { grid-column: 1 / -1; }
 .grid--banner > :last-child.card, .grid--banner > :last-child > .card { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: end; }
 .grid--banner > :last-child .card__media { grid-column: span 3; }
-.grid--banner > :last-child .card__media .photo { aspect-ratio: 21 / 9; }
+.grid--banner > :last-child .card__media .photo { aspect-ratio: 16 / 9; }
 @media (max-width: 820px) {
   .grid--banner > :last-child.card, .grid--banner > :last-child > .card { display: flex; align-items: stretch; }
   .grid--banner > :last-child .card__media .photo { aspect-ratio: 4 / 3; }

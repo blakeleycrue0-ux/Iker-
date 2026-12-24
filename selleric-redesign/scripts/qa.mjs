@@ -163,7 +163,7 @@ for (const [name, opts] of [['escritorio', { viewport: { width: 1440, height: 90
     // carga diferida: recorrer antes de la captura completa
     await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
     await wait(page, 500);
-    await page.screenshot({ path: `${SHOTS}${name}-${n}-completa.jpg`, fullPage: true, quality: 82 });
+    await page.screenshot({ path: `${SHOTS}${name}-${n}-completa.jpg`, fullPage: true, quality: 78, scale: 'css' });
   }
   await page.goto(BASE); await wait(page);
   await page.getByRole('button', { name: 'Añadir al carrito: Pack de todos los proveedores' }).first().click();

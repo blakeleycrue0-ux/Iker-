@@ -4,21 +4,26 @@
  * `src` + `credit`.
  */
 export interface PhotoEntry {
+  /** ruta sin sufijo: existen `${src}-800.webp` y `${src}-1600.webp` */
   src?: string;
   alt: string;
   brief: string;
   /** object-position para el recorte */
   focus?: string;
-  credit?: { author: string; source: string; license: string; url: string };
+  credit?: { author?: string; source: string; license: string; url: string };
 }
 
+const pexels = (id: number, author?: string) => ({
+  author, source: 'Pexels', license: 'Pexels License', url: `https://www.pexels.com/photo/${id}/`,
+});
+
 export const photos = {
-  pack: { alt: 'Bodegón con productos de varias categorías', brief: 'Bodegón cenital: reloj, frasco, zapatilla y auriculares' },
-  accesorios: { alt: 'Bolso de piel sobre fondo neutro', brief: 'Bolso o gafas, luz lateral, fondo piedra' },
-  perfumes: { alt: 'Frasco de perfume de cristal sin etiqueta', brief: 'Frasco sin marca, sombra dura, fondo crema' },
-  relojes: { alt: 'Reloj de pulsera en primer plano', brief: 'Reloj sin marca visible, fondo gris' },
-  ropa: { alt: 'Prendas y calzado en composición de estudio', brief: 'Zapatilla o prenda doblada, sin logotipos' },
-  tecnologia: { alt: 'Auriculares sobre fondo neutro', brief: 'Auriculares sin marca, fondo claro' },
+  pack: { src: '/photos/pack', alt: 'Perchero con prendas, bolso, gafas y zapatos', brief: 'Bodegón con varias categorías', credit: pexels(35033800) },
+  accesorios: { src: '/photos/accesorios', alt: 'Bolso de mano trenzado sobre fondo arena', brief: 'Bolso, luz lateral', focus: '50% 70%', credit: pexels(8006405, 'Macjoy Peñaredondo') },
+  perfumes: { src: '/photos/perfumes', alt: 'Frasco de perfume y su caja sobre una bandeja', brief: 'Frasco sin marca', focus: '52% 60%', credit: pexels(7670678) },
+  relojes: { src: '/photos/relojes', alt: 'Reloj de acero sobre fondo blanco', brief: 'Reloj, fondo claro', credit: pexels(20197657) },
+  ropa: { src: '/photos/ropa', alt: 'Prendas colgadas en un perchero negro', brief: 'Prendas sin logotipos', focus: '50% 65%', credit: pexels(36593273) },
+  tecnologia: { src: '/photos/tecnologia', alt: 'Auriculares blancos sobre fondo gris claro', brief: 'Auriculares sin marca', focus: '50% 40%', credit: pexels(11199906, 'Daniel Balarezo') },
   vapers: { alt: 'Categoría en borrador', brief: 'Sin fotografía mientras esté en borrador' },
 } satisfies Record<string, PhotoEntry>;
 

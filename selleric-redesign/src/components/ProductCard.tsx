@@ -11,7 +11,7 @@ export function ProductCard({ product, feature = false, headingLevel: H = 'h3' }
   return (
     <article className={`card ${feature ? 'card--feature' : ''} card--${product.id}`}>
       <Link to={productPath(product)} className="card__media" tabIndex={-1} aria-hidden="true">
-        <div data-mask><Photo name={product.photo} decorative /></div>
+        <div data-mask><Photo name={product.photo} decorative sizes={feature ? '(max-width: 1024px) 100vw, 50vw' : '(max-width: 600px) 60vw, 33vw'} /></div>
         <span className="card__view">Ver ficha <ArrowUpRight size={15} aria-hidden /></span>
       </Link>
       <div className="card__body">

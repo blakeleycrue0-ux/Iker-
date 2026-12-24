@@ -21,14 +21,18 @@
 - Los textos descriptivos de cada categoría son una propuesta.
 
 ## Fotografía
-Licencia libre para uso comercial (o fotos propias), sin marcas ni logotipos visibles, fondo neutro, luz lateral, misma temperatura de color.
-Cada archivo va en `public/photos/` y se declara en `src/data/photos.ts` (`src` y `credit`).
+Fotos reales de [Pexels](https://www.pexels.com/license/) (uso comercial permitido, sin atribución obligatoria). Los archivos están en `public/photos/` y se declaran en `src/data/photos.ts`.
 
-| Clave | Encargo | Proporción | Tamaño mínimo |
-|---|---|---|---|
-| pack | Bodegón: reloj, frasco, zapatilla, auriculares | 4:5 | 1600×2000 |
-| accesorios | Bolso o gafas, fondo piedra | 4:5 | 1200×1500 |
-| perfumes | Frasco sin etiqueta, sombra dura, fondo crema | 4:5 | 1200×1500 |
-| relojes | Reloj sin marca visible, fondo gris | 4:5 | 1600×2000 |
-| ropa | Zapatilla o prenda doblada sin logotipos | 4:5 | 1200×1500 |
-| tecnologia | Auriculares sin marca, fondo claro | 21:9 y 4:5 (sujeto centrado) | 2400×1600 |
+| Uso | Foto de Pexels | Autor |
+|---|---|---|
+| Pack | https://www.pexels.com/photo/35033800/ | sin anotar |
+| Accesorios | https://www.pexels.com/photo/8006405/ | Macjoy Peñaredondo |
+| Perfumes | https://www.pexels.com/photo/7670678/ | sin anotar |
+| Relojes | https://www.pexels.com/photo/20197657/ | sin anotar |
+| Ropa y zapatillas | https://www.pexels.com/photo/36593273/ | sin anotar |
+| Tecnología | https://www.pexels.com/photo/11199906/ | Daniel Balarezo |
+
+- [ ] Abrir cada enlace y confirmar la licencia antes de publicar (no se pudo consultar la ficha desde el entorno de desarrollo).
+- [ ] El bolso lleva un emblema en el cierre y la esfera del reloj un texto pequeño. Si molestan, sustituir esas dos fotos.
+- [ ] La foto de ropa y zapatillas solo muestra ropa: falta una de zapatillas sin logotipos.
+- [ ] Las imágenes son ambientales: no son productos de ningún proveedor. Idealmente, sustituirlas por fotos propias.

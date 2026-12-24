@@ -94,7 +94,7 @@ export default function Home() {
       <section className="campaign" id="pack" aria-labelledby="pack-title">
         <div className="wrap campaign__inner">
           <h2 id="pack-title" className="campaign__title" data-lines><Lines lines={['Todo el', 'catálogo.']} /></h2>
-          <div className="campaign__photo" data-mask><Photo name="pack" /></div>
+          <div className="campaign__photo" data-mask><Photo name="pack" sizes="(max-width: 920px) 100vw, 50vw" /></div>
           <ul className="campaign__index" data-rise>
             {pack.includes!.map((n, i) => <li key={n}><span>{String(i + 1).padStart(2, '0')}</span>{n}</li>)}
           </ul>

@@ -18,7 +18,8 @@ export function Photo({ name, className = '', priority, sizes, decorative }: Pro
   }
   return (
     <div className={`photo ${className}`}>
-      <img className="photo__media" src={p.src} alt={decorative ? '' : p.alt} sizes={sizes}
+      <img className="photo__media" src={`${p.src}-800.webp`} srcSet={`${p.src}-800.webp 800w, ${p.src}-1600.webp 1600w`}
+        alt={decorative ? '' : p.alt} sizes={sizes ?? '(max-width: 600px) 50vw, 33vw'}
         loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async"
         style={{ objectPosition: p.focus }} onError={() => setFailed(true)} />
     </div>
