@@ -20,7 +20,7 @@ export function ProductCard({ product, feature = false, headingLevel: H = 'h3' }
         <p className="card__price">{euro(product.price)}</p>
         <p className="card__summary">{product.summary}</p>
         <div className="card__actions">
-          <AddButton product={product} variant={feature ? 'solid' : 'line'} />
+          <AddButton product={product} variant={feature ? 'solid' : 'accent'} />
         </div>
       </div>
     </article>

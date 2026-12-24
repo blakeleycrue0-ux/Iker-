@@ -16,6 +16,7 @@
   --col-gap: clamp(12px, 1.8vw, 28px);
   --section: clamp(80px, 11vw, 176px);
   --header-h: 68px;
-  --radius: 2px;
+  --radius: 999px;
+  --round: 18px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }

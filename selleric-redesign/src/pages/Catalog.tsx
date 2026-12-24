@@ -72,7 +72,7 @@ export default function Catalog() {
         </ul>
       ) : (
         <LayoutGroup>
-          <div className={`grid grid--catalog ${group === 'todo' && !q ? (results.length === 6 ? 'grid--banner' : '') : 'grid--filtered'}`}>
+          <div className={`grid grid--catalog ${group === 'todo' && !q ? '' : 'grid--filtered'}`}>
             {results.map((p) => (
               <motion.div layout="position" key={p.id} className={`grid__cell ${p.id === 'pack' ? 'grid__cell--feature' : ''}`}
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>

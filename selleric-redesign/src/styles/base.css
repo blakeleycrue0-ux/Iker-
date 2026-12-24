@@ -46,6 +46,7 @@ img, svg { display: block; max-width: 100%; }
 .btn--block { width: 100%; }
 @media (hover: hover) {
   .btn--line:hover { color: var(--white); }
+  .btn--accent:hover { translate: 0 -2px; }
   .btn--line:hover::before, .btn--solid:hover::before, .btn--accent:hover::before { transform: scaleY(1); transform-origin: top; }
   .btn--solid:hover { color: var(--ink); border-color: var(--yellow); }
   .btn--accent:hover { color: var(--white); border-color: var(--ink); }

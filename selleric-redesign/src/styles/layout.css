@@ -57,7 +57,7 @@
 .line-item__unit { font-size: 0.82rem; color: var(--grey-text); }
 .line-item__end { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font-variant-numeric: tabular-nums; }
 .line-item__end strong { font-weight: 550; }
-.qty { display: flex; align-items: center; margin-top: auto; border: 1px solid var(--rule); }
+.qty { display: flex; align-items: center; margin-top: auto; border: 1px solid var(--rule); border-radius: 999px; }
 .qty button { width: 36px; height: 34px; display: grid; place-items: center; }
 .qty output { min-width: 26px; text-align: center; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .drawer__foot { border-top: 1px solid var(--ink); padding: 18px 24px calc(18px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }

@@ -20,19 +20,9 @@
 - Se han quitado los precios tachados y los porcentajes de la tienda actual: no se han inventado precios anteriores.
 - Los textos descriptivos de cada categoría son una propuesta.
 
-## Fotografía
-Fotos reales de [Pexels](https://www.pexels.com/license/) (uso comercial permitido, sin atribución obligatoria). Los archivos están en `public/photos/` y se declaran en `src/data/photos.ts`.
+## Portadas
+Se montan con `node scripts/covers.mjs` a partir de los recortes de `assets/recortes`, sacados de fotos de [Pexels](https://www.pexels.com/license/); las fuentes están en `src/data/photos.ts`.
 
-| Uso | Foto de Pexels | Autor |
-|---|---|---|
-| Pack | https://www.pexels.com/photo/35033800/ | sin anotar |
-| Accesorios | https://www.pexels.com/photo/8006405/ | Macjoy Peñaredondo |
-| Perfumes | https://www.pexels.com/photo/7670678/ | sin anotar |
-| Relojes | https://www.pexels.com/photo/20197657/ | sin anotar |
-| Ropa y zapatillas | https://www.pexels.com/photo/36593273/ | sin anotar |
-| Tecnología | https://www.pexels.com/photo/11199906/ | Daniel Balarezo |
-
-- [ ] Abrir cada enlace y confirmar la licencia antes de publicar (no se pudo consultar la ficha desde el entorno de desarrollo).
-- [ ] El bolso lleva un emblema en el cierre y la esfera del reloj un texto pequeño. Si molestan, sustituir esas dos fotos.
-- [ ] La foto de ropa y zapatillas solo muestra ropa: falta una de zapatillas sin logotipos.
-- [ ] Las imágenes son ambientales: no son productos de ningún proveedor. Idealmente, sustituirlas por fotos propias.
+- [ ] Confirmar la licencia de cada foto en su ficha antes de publicar.
+- [ ] Los productos son de ejemplo: cambiarlos por fotos de lo que de verdad venden los proveedores. El frasco de perfume lleva la etiqueta de su fabricante y el reloj el nombre en la esfera.
+- [ ] Si se prefieren las portadas de la tienda actual, enviar los archivos originales para colocarlos.

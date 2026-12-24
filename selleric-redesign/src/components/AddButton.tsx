@@ -4,7 +4,7 @@ import { Check, Plus } from 'lucide-react';
 import { useCart } from '../cart/CartContext';
 import type { Product } from '../commerce/types';
 
-export function AddButton({ product, variant = 'line', openCart = false }: { product: Product; variant?: 'line' | 'solid'; openCart?: boolean }) {
+export function AddButton({ product, variant = 'accent', openCart = false }: { product: Product; variant?: 'accent' | 'solid'; openCart?: boolean }) {
   const { add, setOpen } = useCart();
   const [done, setDone] = useState(false);
   const timer = useRef(0);

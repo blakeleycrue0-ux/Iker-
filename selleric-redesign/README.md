@@ -25,8 +25,9 @@ Comprueba carrito, buscador, filtros, enlaces, menú móvil, atrás/adelante, de
 ## Diseño
 - Tipografías alojadas en el propio proyecto: Archivo (títulos, eje de anchura) y Geist (texto), ambas con licencia SIL OFL.
 - Logotipo dibujado en SVG (`src/components/Wordmark.tsx`): las E son tres barras.
-- Amarillo #F4DF50 solo en: acentos, confirmaciones y la campaña del pack.
+- Tono desenfadado: botones amarillos redondeados, carteles inclinados y cinta de categorías.
 - Gris de texto oscurecido a #5C5C59 porque #777777 no alcanza contraste AA sobre el fondo.
+- Portadas: imágenes generadas con `node scripts/covers.mjs` (recortes de fotos reales + título dorado).
 - Animaciones: GSAP ScrollTrigger (scroll) y Motion (carrito, menú, acordeón). Respetan `prefers-reduced-motion`.
 
 ## Borrador de vapers

@@ -10,21 +10,21 @@ export interface PhotoEntry {
   brief: string;
   /** object-position para el recorte */
   focus?: string;
-  credit?: { author?: string; source: string; license: string; url: string };
+  credit?: { author?: string; source: string; license: string; url: string; more?: string[] };
 }
 
-const pexels = (id: number, author?: string) => ({
-  author, source: 'Pexels', license: 'Pexels License', url: `https://www.pexels.com/photo/${id}/`,
-});
+const pexels = (id: number) => ({ source: 'Pexels', license: 'Pexels License', url: `https://www.pexels.com/photo/${id}/` });
+const cover = (name: string, alt: string, ...ids: number[]) => ({ src: `/covers/${name}`, alt, brief: alt, credit: { ...pexels(ids[0]), more: ids.slice(1).map((id) => pexels(id).url) } });
 
+/** Portadas generadas con scripts/covers.mjs (título integrado en la imagen). */
 export const photos = {
-  pack: { src: '/photos/pack', alt: 'Perchero con prendas, bolso, gafas y zapatos', brief: 'Bodegón con varias categorías', credit: pexels(35033800) },
-  accesorios: { src: '/photos/accesorios', alt: 'Bolso de mano trenzado sobre fondo arena', brief: 'Bolso, luz lateral', focus: '50% 70%', credit: pexels(8006405, 'Macjoy Peñaredondo') },
-  perfumes: { src: '/photos/perfumes', alt: 'Frasco de perfume y su caja sobre una bandeja', brief: 'Frasco sin marca', focus: '52% 60%', credit: pexels(7670678) },
-  relojes: { src: '/photos/relojes', alt: 'Reloj de acero sobre fondo blanco', brief: 'Reloj, fondo claro', credit: pexels(20197657) },
-  ropa: { src: '/photos/ropa', alt: 'Prendas colgadas en un perchero negro', brief: 'Prendas sin logotipos', focus: '50% 65%', credit: pexels(36593273) },
-  tecnologia: { src: '/photos/tecnologia', alt: 'Auriculares blancos sobre fondo gris claro', brief: 'Auriculares sin marca', focus: '50% 40%', credit: pexels(11199906, 'Daniel Balarezo') },
-  vapers: { alt: 'Categoría en borrador', brief: 'Sin fotografía mientras esté en borrador' },
+  pack: cover('pack', 'Todos los proveedores: cajas de regalo negras con lazo dorado', 190930),
+  accesorios: cover('accesorios', 'Accesorios: bolso y gafas de sol', 23223839, 32942848),
+  perfumes: cover('perfumes', 'Perfumes: frasco negro', 8796322),
+  relojes: cover('relojes', 'Relojes: reloj de pulsera metálico', 20197657),
+  ropa: cover('ropa', 'Zapas y ropa: zapatilla y cazadora', 5768146, 6044143),
+  tecnologia: cover('tecnologia', 'Tecnología: auriculares inalámbricos', 33298189),
+  vapers: { alt: 'Categoría en borrador', brief: 'Sin portada mientras esté en borrador' },
 } satisfies Record<string, PhotoEntry>;
 
 export type PhotoKey = keyof typeof photos;

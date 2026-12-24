@@ -131,7 +131,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1920, 2560]) {
     await page.goto(BASE + path); await wait(page, 250);
     // html usa overflow-x: clip, así que se miden los elementos, no el scrollWidth
     const over = await page.evaluate(() => [...document.querySelectorAll('main *, header *, footer *')]
-      .filter((el) => !el.closest('.ticker, .chips, .line, .sr-only, .photo') && el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().right > innerWidth + 1)
+      .filter((el) => !el.closest('.ribbon, .chips, .line, .sr-only, .photo, .hero__stage') && el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().right > innerWidth + 1)
       .slice(0, 3).map((el) => el.className.toString() || el.tagName));
     // texto de titulares recortado por su máscara
     const cut = await page.evaluate(() => [...document.querySelectorAll('.line > span, h1, h2')]
@@ -142,13 +142,16 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1920, 2560]) {
   await ctx.close();
 }
 
-// --- Las fotos de portada no se pisan ---
+// --- Los carteles de portada no tapan el texto ---
 for (const [width, height] of [[375, 812], [768, 1024], [1024, 768], [1280, 720], [1440, 900], [1920, 1080], [2560, 1440]]) {
   const { ctx, page } = await open({ viewport: { width, height }, reducedMotion: 'reduce' });
   await page.goto(BASE); await wait(page, 500);
   const overlaps = await page.evaluate(() => {
-    const r = [...document.querySelectorAll('.hero__figure, .hero__intro')].map((e) => e.getBoundingClientRect());
-    return r.flatMap((a, i) => r.slice(i + 1).filter((b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)).length;
+    const text = [...document.querySelectorAll('.hero__title .line, .hero__intro')].map((e) => {
+      const range = document.createRange(); range.selectNodeContents(e); return range.getBoundingClientRect();
+    });
+    const posters = [...document.querySelectorAll('.hero__poster')].map((e) => e.getBoundingClientRect());
+    return text.flatMap((a) => posters.filter((b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)).length;
   });
   check(`portada sin solapes ${width}×${height}`, overlaps === 0, String(overlaps));
   await ctx.close();
